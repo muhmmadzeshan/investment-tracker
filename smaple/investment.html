@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Investments - Investment Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar container" role="banner">
+    <a href="index.html" class="logo" aria-label="Investment Tracker Logo">
+      <img src="https://i.imgur.com/6Xq6Q0B.png" alt="Investment Tracker Logo" width="40" height="40" />
+    </a>
+    <nav role="navigation" aria-label="Primary Navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="investments.html" class="active">Investments</a>
+      <a href="sip.html">SIP Calculator</a>
+      <a href="reports.html">Reports</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+    <div class="right-actions">
+      <button class="btn-primary" data-modal-target="#addInvestmentModal">
+        <img src="https://img.icons8.com/ios-filled/24/ffffff/plus-math.png" alt="Plus icon" width="20" height="20" style="margin-right: 8px" />
+        Add New Investment
+      </button>
+      <img src="https://i.pravatar.cc/36?img=3" alt="User  profile avatar" class="avatar" />
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 80px; padding-bottom: 2rem;">
+    <!-- Filter Bar -->
+    <section class="flex-between mb-4" style="flex-wrap: wrap; gap: 1rem;">
+      <select id="filterType" aria-label="Filter by Type">
+        <option value="">All Types</option>
+        <option value="Stock">Stock</option>
+        <option value="Mutual Fund">Mutual Fund</option>
+        <option value="ETF">ETF</option>
+        <option value="Bond">Bond</option>
+      </select>
+      <select id="filterStatus" aria-label="Filter by Status">
+        <option value="">All Status</option>
+        <option value="Active">Active</option>
+        <option value="Matured">Matured</option>
+      </select>
+    </section>
+
+    <!-- Investments Table -->
+    <section class="card">
+      <table class="table" aria-label="Investments Table">
+        <thead>
+          <tr>
+            <th>Investment</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Start Date</th>
+            <th>Duration</th>
+            <th>Current Value</th>
+            <th>Profit/Loss</th>
+            <th>Progress</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="investmentsTableBody">
+          <!-- JS will populate -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Add Investment Modal -->
+  <div class="modal" id="addInvestmentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close modal">&times;</button>
+      <h2 id="modalTitle">Add New Investment</h2>
+      <form id="addInvestmentForm">
+        <label for="investmentType">Type</label>
+        <select id="investmentType" required>
+          <option value="">Select Type</option>
+          <option value="Stock">Stock</option>
+          <option value="Mutual Fund">Mutual Fund</option>
+          <option value="ETF">ETF</option>
+          <option value="Bond">Bond</option>
+        </select>
+
+        <label for="investmentName">Name</label>
+        <input type="text" id="investmentName" required />
+
+        <label for="investmentAmount">Amount</label>
+        <input type="number" id="investmentAmount" min="0" step="0.01" required />
+
+        <label for="investmentRate">Rate %</label>
+        <input type="number" id="investmentRate" min="0" step="0.01" required />
+
+        <label for="investmentStartDate">Start Date</label>
+        <input type="date" id="investmentStartDate" required />
+
+        <label for="investmentDuration">Duration (months)</label>
+        <input type="number" id="investmentDuration" min="1" required />
+
+        <label for="investmentCurrency">Currency</label>
+        <select id="investmentCurrency" required>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="INR">INR</option>
+          <option value="GBP">GBP</option>
+        </select>
+
+        <div class="flex-between" style="margin-top: 1rem;">
+          <button type="submit" class="btn btn-primary">Add Investment</button>
+          <button type="button" class="btn btn-secondary modal-close">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container flex-between">
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook">
+          <img src="https://img.icons8.com/ios-filled/24/ffffff/facebook-new.png" alt="Facebook" />
+        </a>
+        <a href="#" aria-label="Twitter">
+          <img src="https://img.icons8.com/ios-filled/24/ffffff/twitter.png" alt="Twitter" />
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <img src="https://img.icons8.com/ios-filled/24/ffffff/linkedin.png" alt="LinkedIn" />
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/investments.js"></script>
+</body>
+</html>

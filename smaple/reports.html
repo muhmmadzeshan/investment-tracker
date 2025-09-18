@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reports - Investment Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar container" role="banner">
+    <a href="index.html" class="logo" aria-label="Investment Tracker Logo">
+      <img src="https://i.imgur.com/6Xq6Q0B.png" alt="Investment Tracker Logo" width="40" height="40" />
+    </a>
+    <nav role="navigation" aria-label="Primary Navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="investments.html">Investments</a>
+      <a href="sip.html">SIP Calculator</a>
+      <a href="reports.html" class="active">Reports</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+    <div class="right-actions">
+      <img src="https://i.pravatar.cc/36?img=3" alt="User   profile avatar" class="avatar" />
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 80px; padding-bottom: 2rem;">
+    <section class="card mb-5">
+      <h2>Investment Reports</h2>
+      <p>Analyze your portfolio performance and export reports.</p>
+      <button id="exportBtn" class="btn btn-primary mt-3">Export as CSV</button>
+    </section>
+
+    <section class="cards-grid mb-5">
+      <div class="card" style="grid-column: span 2;">
+        <h3>Portfolio Value Over Time</h3>
+        <canvas id="portfolioLineChart" height="250" aria-label="Portfolio Value Over Time Chart" role="img"></canvas>
+      </div>
+      <div class="card">
+        <h3>Asset Allocation</h3>
+        <canvas id="assetPieChart" height="250" aria-label="Asset Allocation Chart" role="img"></canvas>
+      </div>
+      <div class="card">
+        <h3>Monthly Returns</h3>
+        <canvas id="returnsBarChart" height="250" aria-label="Monthly Returns Chart" role="img"></canvas>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Summary Table</h3>
+      <table class="table mt-3" aria-label="Investment Summary Table">
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Invested Amount</th>
+            <th>Current Value</th>
+            <th>Profit/Loss</th>
+          </tr>
+        </thead>
+        <tbody id="summaryTableBody">
+          <!-- JS will populate -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container flex-between">
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook">
+          <img src="https://img.icons8.com/ios-filled/24/ffffff/facebook-new.png" alt="Facebook" />
+        </a>
+        <a href="#" aria-label="Twitter">
+          <img src="https://img.icons8.com/ios-filled/24/ffffff/twitter.png" alt="Twitter" />
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <img src="https://img.icons8.com/ios-filled/24/ffffff/linkedin.png" alt="LinkedIn" />
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

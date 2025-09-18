@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SIP Calculator - Investment Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar container" role="banner">
+    <a href="index.html" class="logo" aria-label="Investment Tracker Logo">
+      <img src="https://i.imgur.com/6Xq6Q0B.png" alt="Investment Tracker Logo" width="40" height="40" />
+    </a>
+    <nav role="navigation" aria-label="Primary Navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="investments.html">Investments</a>
+      <a href="sip.html" class="active">SIP Calculator</a>
+      <a href="reports.html">Reports</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+    <div class="right-actions">
+      <img src="https://i.pravatar.cc/36?img=3" alt="User  profile avatar" class="avatar" />
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 80px; padding-bottom: 2rem;">
+    <section class="card mb-5">
+      <h2>SIP Calculator</h2>
+      <form id="sipForm" aria-label="SIP Calculator Form">
+        <label for="monthlyInvestment">Monthly Investment ($)</label>
+        <input type="number" id="monthlyInvestment" min="0" step="0.01" required />
+
+        <label for="expectedReturn">Expected Return % (Annual)</label>
+        <input type="number" id="expectedReturn" min="0" step="0.01" required />
+
+        <label for="durationYears">Duration (Years)</label>
+        <input type="number" id="durationYears" min="1" step="1" required />
+
+        <label for="inflationRate">Inflation Rate % (Optional)</label>
+        <input type="number" id="inflationRate" min="0" step="0.01" />
+
+        <button type="submit" class="btn btn-primary mt-3">Calculate</button>
+      </form>
+    </section>
+
+    <section class="card mb-5">
+      <h3>Results</h3>
+      <div class="flex-between mt-3" style="gap: 2rem; flex-wrap: wrap;">
+        <div>
+          <h4>Total Invested</h4>
+          <p id="totalInvested" class="text-center" style="font-size: 1.5rem; font-weight: 700;">$0.00</p>
+        </div>
+        <div>
+          <h4>Maturity Value</h4>
+          <p id="maturityValue" class="text-center" style="font-size: 1.5rem; font-weight: 700;">$0.00</p>
+        </div>
+        <div>
+          <h4>Profit</h4>
+          <p id="profit" class="text-center" style="font-size: 1.5rem; font-weight: 700;">$0.00</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card mb-5">
+      <h3>SIP Growth Curve</h3>
+      <canvas id="sipChart" height="200" aria-label="SIP Growth Chart" role="img"></canvas>
+    </section>
+
+    <section>
+      <h3>Saving Tips</h3>
+      <div id="savingTips" class="cards-grid" style="grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 1rem;">
+        <!-- Tips cards inserted by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container flex-between">
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook">
+          <img src="https://img.icons8.com/ios-filled/24/ffffff/facebook-new.png" alt="Facebook" />
+        </a>
+        <a href="#" aria-label="Twitter">
+          <img src="https://img.icons8.com/ios-filled/24/ffffff/twitter.png" alt="Twitter" />
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <img src="https://img.icons8.com/ios-filled/24/ffffff/linkedin.png" alt="LinkedIn" />
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('sipForm');
+      const totalInvestedEl = document.getElementById('totalInvested');
+      const maturityValueEl = document.getElementById('maturityValue');
+      const profitEl = document.getElementById('profit');
+      const ctx = document.getElementById('sipChart').getContext('2d');
+      let sipChart;
+
+      const savingTips = [
+        "Start early to maximize compounding benefits.",
+        "Increase your SIP amount gradually with income growth.",
+        "Diversify your investments to reduce risk.",
+        "Review your portfolio periodically and rebalance.",
+        "Avoid withdrawing SIP investments prematurely."
+      ];
+
+      // Display saving tips
+      const tipsContainer = document.getElementById('savingTips');
+      savingTips.forEach(tip => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.padding = '1rem';
+        card.textContent = tip;
+        tipsContainer.appendChild(card);
+      });
+
+      function calculateSIP(monthlyInvestment, expectedReturn, durationYears, inflationRate = 0) {
+        const r = expectedReturn / 100 / 12;
+        const n = durationYears * 12;
+        const i = inflationRate / 100;
+
+        const fv = monthlyInvestment * (((Math.pow(1 + r, n) - 1) / r)) * (1 + r);
+        const fvInflationAdjusted = inflationRate > 0 ? fv / Math.pow(1 + i, n / 12) : fv;
+
+        const totalInvested = monthlyInvestment * n;
+        const profit = fvInflationAdjusted - totalInvested;
+
+        return {
+          totalInvested,
+          maturityValue: fvInflationAdjusted,
+          profit
+        };
+      }
+
+      function generateSIPData(monthlyInvestment, expectedReturn, durationYears) {
+        const r = expectedReturn / 100 / 12;
+        const n = durationYears * 12;
+        const data = [];
+        for (let month = 1; month <= n; month++) {
+          const fv = monthlyInvestment * (((Math.pow(1 + r, month) - 1) / r)) * (1 + r);
+          data.push(fv.toFixed(2));
+        }
+        return data;
+      }
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+
+        const monthlyInvestment = parseFloat(document.getElementById('monthlyInvestment').value);
+        const expectedReturn = parseFloat(document.getElementById('expectedReturn').value);
+        const durationYears = parseFloat(document.getElementById('durationYears').value);
+        const inflationRateInput = document.getElementById('inflationRate').value;
+        const inflationRate = inflationRateInput ? parseFloat(inflationRateInput) : 0;
+
+        if (isNaN(monthlyInvestment) || isNaN(expectedReturn) || isNaN(durationYears)) {
+          alert('Please enter valid numbers in all required fields.');
+          return;
+        }
+
+        const { totalInvested, maturityValue, profit } = calculateSIP(monthlyInvestment, expectedReturn, durationYears, inflationRate);
+
+        totalInvestedEl.textContent = `$${totalInvested.toFixed(2)}`;
+        maturityValueEl.textContent = `$${maturityValue.toFixed(2)}`;
+        profitEl.textContent = `$${profit.toFixed(2)}`;
+        profitEl.className = profit >= 0 ? 'text-success' : 'text-danger';
+
+        // Generate chart data
+        const labels = [];
+        for (let i = 1; i <= durationYears * 12; i++) {
+          labels.push(i);
+        }
+        const data = generateSIPData(monthlyInvestment, expectedReturn, durationYears);
+
+        if (sipChart) {
+          sipChart.destroy();
+        }
+
+        sipChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [{
+              label: 'SIP Growth',
+              data,
+              borderColor: '#0B5FFF',
+              backgroundColor: 'rgba(11, 95, 255, 0.2)',
+              fill: true,
+              tension: 0.3,
+              pointRadius: 0,
+              borderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              x: {
+                title: {
+                  display: true,
+                  text: 'Months'
+                }
+              },
+              y: {
+                title: {
+                  display: true,
+                  text: 'Value ($)'
+                },
+                beginAtZero: true
+              }
+            }
+          }
+        });
+      });
+    });
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>
